@@ -25,7 +25,7 @@ The sign function here captures the idea that if we output a positive value then
 
 The problem with this model is that the formulation might make sense but it not work in practice. Linear regression works because it assume linearity, but this is tied to the dependent variable. Some problems happen to be linearly separable but most aren't,
 
-![[nonseparble-data.png]]
+![](../media/nonseparble-data.png){alt="Red dots form a ring around blue triangles, so no straight line can separate the two groups."}
 
 Non-linear regression can help but using the sign function limits what we can do. We can however take the idea of using an intermediate transformation on the regression and with the right choice of transformation solve this problem. The idea of "link" functions are the way to solve this, using logits.
 

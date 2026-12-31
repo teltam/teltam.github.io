@@ -1,15 +1,27 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Logistic Regression == Link(Linear Regression) ??</title>
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -24,8 +36,8 @@
   <link rel="stylesheet" href="/css/water.min.css" />
   <link rel="stylesheet" href="/css/custom.css" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "96199c1ca02344b698924c0e72918533"}'></script><!-- End Cloudflare Web Analytics -->
-  <script
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
   type="text/javascript"></script>
 </head>
 <body>
@@ -37,7 +49,7 @@
 is a Real number, we want to use the Independent variable
 <code>x</code>, also a Real number, to predict <code>y</code>. The
 formulation for Linear Regression is,</p>
-<p><span class="math display">\[ y = w*x + b \]</span></p>
+<p><span class="math display">\[y = w*x + b\]</span></p>
 <p>Here, <code>w</code> and <code>b</code> are both real numbers as
 well. On a 2 dimensional graph this equation will form a line and thus
 the name “linear”. The linear regression model makes sense to many real
@@ -48,7 +60,7 @@ the model in practice.</p>
 <p>If we have a list of independent variables, we can rewrite this line
 to a multi-dimensional object using a system of equations, using
 matrices,</p>
-<p><span class="math display">\[ Y = w^T*X + B \]</span></p>
+<p><span class="math display">\[Y = w^T*X + B\]</span></p>
 <p>Here, <code>w</code> is the learnable parameter. We estimate the
 value of <code>w</code> for a given dataset <code>D</code> of size
 <code>n</code> typically with Ordinary Least Squares which is a closed
@@ -61,9 +73,9 @@ or multi-label outputs?</p>
 <h2 id="step-function">Step Function</h2>
 <p>One way to do this is to use a step function. The extension is fairly
 simple in that we take the Linear Regression model and apply a ‘sign’
-[2] function to it, <span class="math display">\[ Y = sign\ \ (\ w^T*X +
-B\ \ ) \]</span> <span class="math display">\[ sign(x) = \begin{cases}
-1,\ x \ge 0 \\ 0,\ x &lt; 0 \end{cases} \]</span> The sign function here
+[2] function to it, <span class="math display">\[Y = sign\ \ (\ w^T*X +
+B\ \ )\]</span> <span class="math display">\[sign(x) = \begin{cases} 1,\
+x \ge 0 \\ 0,\ x &lt; 0 \end{cases}\]</span> The sign function here
 captures the idea that if we output a positive value then we match that
 to one of the <em>two</em> classes. For a 0 or negative value we assign
 it to the opposite class.</p>
@@ -71,7 +83,8 @@ it to the opposite class.</p>
 but it not work in practice. Linear regression works because it assume
 linearity, but this is tied to the dependent variable. Some problems
 happen to be linearly separable but most aren’t,</p>
-<p>![[nonseparble-data.png]]</p>
+<p><img src="../media/nonseparble-data.png"
+alt="Red dots form a ring around blue triangles, so no straight line can separate the two groups." /></p>
 <p>Non-linear regression can help but using the sign function limits
 what we can do. We can however take the idea of using an intermediate
 transformation on the regression and with the right choice of
@@ -103,7 +116,7 @@ idea.</p>
 <p>So given this context, the odds ratio helps use find the function we
 care about. It is defined in terms of the probability of an event
 as,</p>
-<p><span class="math display">\[ odds = p / (1-p) \]</span></p>
+<p><span class="math display">\[odds = p / (1-p)\]</span></p>
 <p>The odds ratio maps probability values to <span
 class="math inline">\((0, +\infty)\)</span>. If we use the
 <code>log</code> function on the odds we get a function that maps
@@ -118,7 +131,7 @@ represents the binary random variable.</p>
 <p>For linear regression we are trying to learn params that will help us
 model the dependent variable <code>y'</code> using the regression using
 the following form,</p>
-<p><span class="math display">\[ y&#39; = f(x) \ \ \ \ \ \ \ \ where \
+<p><span class="math display">\[y&#39; = f(x) \ \ \ \ \ \ \ \ where \
 f(x) = w*x + b\]</span></p>
 <p>For a binary variable, <code>y</code>, we first apply the log odds
 link function to y and then model the log odds using the regression. We

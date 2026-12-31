@@ -13,10 +13,12 @@ MARKDOWN_FILES = $(wildcard $(MARKDOWN_DIR)/*.md)
 HTML_FILES = $(patsubst $(MARKDOWN_DIR)/%.md,$(HTML_DIR)/%.html,$(MARKDOWN_FILES))
 
 # Default target
-all: generate-index $(HTML_FILES) index.html
+all: $(HTML_FILES) index.html
 
-# Generate index.md from md/ files
-generate-index:
+# Rescan even when only the Git history or list of posts has changed.
+generate-index: index.md
+
+index.md:
 	python3 scripts/generate_index.py
 
 # Rule to convert Markdown to HTML
@@ -49,4 +51,4 @@ serve: all
 	@python3 -m http.server $(PORT)
 
 # Phony targets
-.PHONY: all clean serve generate-index
+.PHONY: all clean serve generate-index index.md
